@@ -122,7 +122,9 @@ def scout_hub(
     """
     body = {
         "model": model,
-        "max_tokens": 12000,
+        # Sonnet 5.5 thinks before it answers and that thinking counts
+        # against max_tokens, so leave room for the full events array.
+        "max_tokens": 16000,
         "tools": [{
             "type": "web_search_20250305",
             "name": "web_search",
@@ -234,7 +236,7 @@ def main() -> int:
     api_key = (env.get("ANTHROPIC_API_KEY") or "").strip()
     if not api_key:
         sys.exit("ANTHROPIC_API_KEY missing (add `export ANTHROPIC_API_KEY=...` to .env.local)")
-    model = (env.get("ANTHROPIC_SCOUT_MODEL") or "").strip() or "claude-sonnet-4-5"
+    model = (env.get("ANTHROPIC_SCOUT_MODEL") or "").strip() or "claude-sonnet-5-5"
 
     hubs = json.load(open(args.hubs_file))
     if args.hub:
